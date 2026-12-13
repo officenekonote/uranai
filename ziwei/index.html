@@ -200,6 +200,35 @@ nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px s
 .ur-card b{font-size:15px;font-weight:700}
 .ur-card small{font-size:9.5px;letter-spacing:.12em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ur-more .ur-all{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--accent,#555);font-weight:600;font-size:14px}
+.fx{margin-top:24px}
+.fx h4{margin:18px 0 8px}
+.fxsel{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+.fxsel select{min-width:16em}
+.fxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.fmap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fc{all:unset;box-sizing:border-box;position:relative;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:13px;text-align:center;background:var(--paper)}
+.fc b{font:700 15px/1.2 "Shippori Mincho B1",serif}
+.fc small{color:var(--sub);font-size:12px}
+.fc:hover{background:var(--hl2)}
+.fc.on{background:var(--hl);box-shadow:inset 0 0 0 2px var(--red)}
+.fc.chong{box-shadow:inset 0 0 0 2px var(--ji);background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--ji) 8%,transparent) 6px 12px)}
+.fc:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+.fk{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.fk i{font-style:normal;color:#fff;font-size:11px;border-radius:4px;padding:0 3px;line-height:1.5}
+.fcen{grid-row:2/4;grid-column:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 16px/1.5 "Shippori Mincho B1",serif;color:var(--sub)}
+.fcen small{font:400 13px/1.4 inherit;font-family:inherit}
+.fxl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fxl li{line-height:1.7}
+.fq{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;line-height:1.7}
+.fxt td small,.fxy th small{color:var(--sub);font-size:12px}
+.fxt tr[data-fx]{cursor:pointer}.fxt tr[data-fx]:hover td{background:var(--hl2)}.fxt tr.on td,.fxt tr.on th{background:var(--hl)}
+.fxt td.self{color:var(--red)}
+.fxy td{min-width:4.2em}.fxy td .fq{margin:1px}.fxy td.foc{background:var(--hl2)}
+.fxy em,.fxem{font-style:normal;font-size:11px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.fxk{margin:0;padding-left:1.2em;display:grid;gap:6px;line-height:1.8}
+@media (max-width:860px){.fxgrid{grid-template-columns:minmax(0,1fr)}.fmap{max-width:460px;width:100%;margin:0 auto}}
+@media (max-width:480px){.fc{font-size:11px}.fc b{font-size:13px}.fcen{font-size:13px}}
 @media print{.ur-home,.ur-more{display:none!important}}
 @media (prefers-reduced-motion:reduce){.ur-card{transition:none}.ur-card:hover{transform:none}}
 </style>
@@ -262,6 +291,21 @@ nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px s
       </section>
     </div>
   </div>
+
+  <section class="card fx" id="fx">
+    <h3>飛星（四化の飛び先）</h3>
+    <p class="lead">十二宮それぞれの干（宮干）から化禄・化権・化科・化忌を飛ばし、どの宮からどの宮へ影響が向かうかを読む「飛星派」の見方です。上の命盤か下の図で宮を選ぶと切り替わります。</p>
+    <div class="row" style="margin-bottom:12px"><label class="fxsel">誰の目線で見る（宮位転換）<select id="fxBase"></select></label></div>
+    <div class="fxgrid"><div id="fxMap"></div><div id="fxRead"></div></div>
+    <h4>12宮の飛び先一覧</h4>
+    <p class="note" style="margin-top:0">各宮の宮干から飛ぶ四化が、どの宮の星に入るか。「自化」は、飛ばした四化が自分の宮に戻ってくるものです。行を選ぶと上の図が切り替わります。</p>
+    <div id="fxTbl"></div>
+    <h4>飛星で見るポイント</h4>
+    <ul class="fxk" id="fxKey"></ul>
+    <h4>テーマ別・動きやすい年（流年四化）</h4>
+    <p class="note" style="margin-top:0">その年の四化が本命のどの宮に入るか。<span class="fq m-禄">禄</span>縁・チャンス <span class="fq m-権">権</span>主導・実行 <span class="fq m-科">科</span>評判・助け <span class="fq m-忌">忌</span>見直し・手当て、<em class="fxem">焦点</em>はその年の命宮（流年命宮）が重なる分野です。</p>
+    <div id="fxYears"></div>
+  </section>
 
   <section class="card rep" id="rep">
     <h3>鑑定レポート</h3>
@@ -399,7 +443,7 @@ function boardHTML(selI,h,lines){
   const [a,b,cc,d]=T.map(pt);
   out+=`<svg class="lines" viewBox="0 0 4 4" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--red)" stroke-width="2" opacity=".45"><polygon points="${a} ${b} ${cc}" vector-effect="non-scaling-stroke"/><line x1="${a[0]}" y1="${a[1]}" x2="${d[0]}" y2="${d[1]}" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></g></svg>`}
  return out}
-function draw(){$('board').innerHTML=boardHTML(sel,$('hOn').checked?H:null,true);detail();hInfo();$('txt').value=text()}
+function draw(){$('board').innerHTML=boardHTML(sel,$('hOn').checked?H:null,true);detail();hInfo();$('txt').value=text();fxDraw()}
 
 function detail(){
  const p=A.palaces[sel],T=tri(sel).slice(1).map(i=>A.palaces[i]),opp=A.palaces[(sel+6)%12];
@@ -421,7 +465,86 @@ function text(){
  const L=[`【紫微斗数 命盤】${cur&&cur.nm?cur.nm+' さん':''}（${cur&&cur.alg==='zhongzhou'?'中州派':'標準（通行）'}）`,`新暦 ${A.solarDate}／${A.lunarDate}／${A.time}（${A.timeRange}）／${A.gender}性`,`干支 ${A.chineseDate}／五行局 ${A.fiveElementsClass}／命主 ${A.soul}／身主 ${A.body}`,''];
  BR.forEach((b,i)=>{const p=A.palaces[i];const f=s=>s.name+(s.brightness?`(${s.brightness})`:'')+(s.mutagen?`化${s.mutagen}`:'');
   L.push(`${p.name}${p.isBodyPalace?'［身宮］':''} ${p.heavenlyStem}${p.earthlyBranch}｜主星：${p.majorStars.map(f).join('、')||'空宮'}｜副星：${p.minorStars.map(f).join('、')||'なし'}｜雑曜：${p.adjectiveStars.map(s=>s.name).join('、')||'なし'}｜大限 ${p.decadal.range.join('-')}歳`)});
+ L.push('','【飛星（宮干四化の飛び先）】');A.palaces.forEach((p,i)=>L.push(`${p.name}(${p.heavenlyStem})：${fly(i).map(f=>`化${f.k} ${f.star}→${f.self?'自化':A.palaces[f.to]?.name||'—'}`).join('／')}`));
  return L.join('\n')}
+
+/* ---------- 飛星（宮干四化の飛び先） ---------- */
+const SIHUA={'甲':['廉貞','破軍','武曲','太陽'],'乙':['天機','天梁','紫微','太陰'],'丙':['天同','天機','文昌','廉貞'],'丁':['太陰','天同','天機','巨門'],'戊':['貪狼','太陰','右弼','天機'],
+ '己':['武曲','貪狼','天梁','文曲'],'庚':['太陽','武曲','太陰','天同'],'辛':['巨門','太陽','文曲','文昌'],'壬':['天梁','紫微','左輔','武曲'],'癸':['破軍','巨門','太陰','貪狼']};
+const NAMES12=['命宮','兄弟','夫妻','子女','財帛','疾厄','遷移','奴僕','官禄','田宅','福徳','父母'];
+const FXB={'命宮':['本人',''],'夫妻':['配偶者・恋人','相手'],'父母':['親・上司','親'],'子女':['子ども・部下','子ども'],'兄弟':['兄弟・同僚','兄弟'],'奴僕':['友人・仲間','友人']};
+let fxBase='命宮';
+const fxI=n=>A.palaces.findIndex(p=>p.name===n);
+const starAt=n=>A.palaces.findIndex(p=>p.majorStars.concat(p.minorStars).some(s=>s.name===n));
+const fly=i=>(SIHUA[A.palaces[i].heavenlyStem]||[]).map((n,k)=>{const t=starAt(n);return{k:K4[k],star:n,to:t,self:t===i,opp:t<0?-1:(t+6)%12}});
+const relN=(i,b=fxBase)=>NAMES12[(fxI(b)-i+120)%12];
+const pn=r=>r==='命宮'?'命宮':r+'宮';
+const lab=(i,b=fxBase)=>b==='命宮'?pn(relN(i,b)):`${FXB[b][1]}の${pn(relN(i,b))}`;
+const dom=(i,b=fxBase)=>{const r=relN(i,b);return b==='命宮'?DOM[r]:r==='命宮'?`${FXB[b][1]}自身`:`${FXB[b][1]}の${DOM[r]}`};
+const FXT={
+ '禄':(a,b)=>`${a}の力が、${b}に恵みとご縁をもたらします。自然に力を注ぎ、得るものが多い流れです。`,
+ '権':(a,b)=>`${a}の力が、${b}で主導権や実行力として働きます。自分で動かし、形にしていく流れです。`,
+ '科':(a,b)=>`${a}の力が、${b}に評判や助けをもたらします。穏やかに整い、信用が生まれる流れです。`,
+ '忌':(a,b,c)=>`${a}のこだわりや負担が、${b}に向かいます。気にかけ、手をかけ続けるテーマです。向かいの${c}にも響きやすい（化忌の沖）ので、あわせて意識を。`};
+const FXS={'禄':'自化禄：恵みや縁が自然に外へ流れ出ます。気前がよい半面、手元に残りにくい形です。',
+ '権':'自化権：力が内側で空回りしやすく、強引さとして出ることも。目標を外に置くと生きます。',
+ '科':'自化科：そつなく体面を整えますが、表面的になりやすい面も。中身を伴わせると信頼に変わります。',
+ '忌':'自化忌：思いが空回りしやすく、執着を手放す・区切りをつけることがテーマ。早めに整理すると楽になります。'};
+function fxLine(i,f){const a=dom(i);if(f.self)return FXS[f.k];if(f.to<0)return '';return FXT[f.k](a,`${lab(f.to)}（${dom(f.to)}）`,`${lab(f.opp)}（${dom(f.opp)}）`)}
+function fxMap(i){
+ const F=fly(i),C=j=>{const [r,c]=POS[A.palaces[j].earthlyBranch];return [c*100-50,r*100-50]},col={'禄':'var(--lu)','権':'var(--quan)','科':'var(--ke)','忌':'var(--ji)'};
+ const ji=F.find(f=>f.k==='忌'&&!f.self&&f.to>=0);
+ let h=A.palaces.map((p,j)=>{const [r,c]=POS[p.earthlyBranch],fs=F.filter(f=>f.to===j);
+  return `<button type="button" class="fc${j===i?' on':''}${ji&&ji.opp===j?' chong':''}" style="grid-row:${r};grid-column:${c}" data-fx="${j}" aria-label="${esc(lab(j))}"><b>${esc(relN(j))}</b><small>${esc(p.heavenlyStem)}</small>${fs.length?`<span class="fk">${fs.map(f=>`<i class="m-${f.k}">${f.self?'自':''}${f.k}</i>`).join('')}</span>`:''}</button>`}).join('');
+ const [x0,y0]=C(i);let s='';
+ F.forEach((f,n)=>{if(f.to<0||f.self)return;const [x1,y1]=C(f.to),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,o=(n-1.5)*7;
+  const ax=x0+ux*24-uy*o,ay=y0+uy*24+ux*o,bx=x1-ux*30-uy*o,by=y1-uy*30+ux*o;
+  s+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col[f.k]}" stroke-width="3" marker-end="url(#ah-${f.k})"/>`});
+ const mk=K4.map(k=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col[k]}"/></marker>`).join('');
+ return `<div class="fmap">${h}<svg viewBox="0 0 400 400" aria-hidden="true"><defs>${mk}</defs>${s}</svg></div><p class="note" style="margin:6px 0 0">${esc(FXB[fxBase][0])}の目線・${esc(lab(i))}から飛ぶ四化。${ji?'赤い斜線の宮は、化忌の向かい（沖）にあたる宮です。':''}</p>`}
+function fxRead(i){
+ const F=fly(i),p=A.palaces[i],inc=[];
+ A.palaces.forEach((q,j)=>{if(j!==i)fly(j).forEach(f=>{if(f.to===i)inc.push({j,f})})});
+ let h=`<h4 style="margin-top:0">${esc(lab(i))}（宮干 ${esc(p.heavenlyStem)}）から飛ぶ四化</h4><p class="lead" style="margin:0 0 6px">${esc(dom(i))}のエネルギーが、どこへ向かうかを表します。</p><ul class="fxl">`;
+ h+=F.map(f=>`<li><span class="fq m-${f.k}">化${f.k}</span><strong>${rb(f.star)}${f.to<0?'':f.self?' → 自化':` → ${esc(lab(f.to))}`}</strong><br>${esc(fxLine(i,f))}</li>`).join('')+'</ul>';
+ h+=`<h4>${esc(lab(i))}に入ってくる四化</h4>`+(inc.length?`<ul class="fxl">${inc.map(({j,f})=>`<li><span class="fq m-${f.k}">化${f.k}</span><strong>${esc(lab(j))}から</strong>（${rb(f.star)}）：${esc(dom(j))}からの${{'禄':'恵みや縁','権':'力や働きかけ','科':'評判や助け','忌':'こだわりや負担'}[f.k]}が、ここに集まります。</li>`).join('')}</ul>`:'<p style="margin:0">ほかの宮から飛び込んでくる四化はありません。</p>');
+ return h}
+function fxTable(b=fxBase,clickable=true){
+ const bi=fxI(b),rows=NAMES12.map((_,d)=>(bi-d+120)%12);
+ return `<div class="scroll"><table class="tbl fxt"><thead><tr><th>宮</th><th>宮干</th>${K4.map(k=>`<th><span class="fq m-${k}">化${k}</span></th>`).join('')}</tr></thead><tbody>${rows.map(i=>`<tr${clickable?` data-fx="${i}" tabindex="0"`:''}${clickable&&i===sel?' class="on"':''}><th scope="row">${esc(lab(i,b))}</th><td class="gz" style="font-size:18px">${esc(A.palaces[i].heavenlyStem)}</td>${fly(i).map(f=>`<td${f.self?' class="self"':''}>${f.to<0?'—':f.self?'<b>自化</b>':esc(relN(f.to,b))}<br><small>${esc(f.star)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function fxKeys(){
+ const b='命宮',me=fxI('命宮'),F=i=>fly(i),L=[],nm=i=>pn(relN(i,b)),D=i=>DOM[relN(i,b)];
+ const f=(n,k)=>F(fxI(n)).find(x=>x.k===k);
+ const say1=(n,k,pre)=>{const x=f(n,k);if(!x||x.to<0)return;L.push(x.self?`${pre}：${n==='命宮'?'命宮':n+'宮'}から自化${k}。${FXS[k].split('：')[1]}`:`${pre}：${n==='命宮'?'命宮':n+'宮'}の化${k}は${nm(x.to)}へ。${k==='忌'?`「${D(x.to)}」が、気にかけ続けるテーマです。`:`「${D(x.to)}」に恵みや力が向かいます。`}`)};
+ say1('命宮','禄','自然に力を注ぎ、得るものが多い分野');
+ say1('命宮','忌','こだわりが向かう分野');
+ const fj=f('夫妻','忌');if(fj&&fj.to>=0)L.push(fj.self?'パートナーとの関係：夫妻宮から自化忌。気持ちのすれ違いをため込まず、早めに言葉にすることが大切です。':fj.to===me?'パートナーとの関係：夫妻宮の化忌が命宮へ。相手からの期待や思いを、まっすぐ受けとめやすい関係です。':fj.opp===me?'パートナーとの関係：夫妻宮の化忌が遷移宮へ入り、命宮を沖します。相手の事情に振り回されやすいので、距離感を意識して。':`パートナーとの関係：夫妻宮の化忌は${nm(fj.to)}へ。二人の間の気がかりは「${D(fj.to)}」に表れやすい傾向です。`);
+ say1('官禄','禄','仕事が実りを生む先');say1('財帛','禄','お金が巡る先');
+ const inJ=A.palaces.map((_,j)=>j).filter(j=>j!==me&&F(j).some(x=>x.k==='忌'&&x.to===me));
+ if(inJ.length)L.push(`命宮に化忌が入ってくる宮：${inJ.map(nm).join('・')}。${inJ.map(D).join('・')}のことで、自分が背負い込みやすい傾向。ひとりで抱えず、人の手を借りて。`);
+ const self=A.palaces.map((_,j)=>j).filter(j=>F(j).some(x=>x.self));
+ L.push(self.length?`自化がある宮：${self.map(j=>`${nm(j)}（${F(j).filter(x=>x.self).map(x=>'自化'+x.k).join('・')}）`).join('、')}。自化のある分野は変化が起きやすく、自化が多いほど人生の動きが大きいとされます。`:'自化のある宮はありません。生まれ持った流れが、比較的まっすぐ表れる命盤です。');
+ const bj=A.palaces.findIndex(p=>p.majorStars.concat(p.minorStars).some(s=>s.mutagen==='忌'));
+ if(bj>=0&&F(bj).some(x=>x.self))L.push(`生まれつきの化忌がある${nm(bj)}から自化も出ています。「${D(bj)}」は人生の中で必ず向き合う大きなテーマとされます。`);
+ return L}
+const FXTH=[['夫妻','恋愛・結婚'],['官禄','仕事'],['財帛','お金'],['田宅','住まい'],['遷移','移動・転職'],['疾厄','健康']];
+let fxYC=null;
+function fxYears(Y0){
+ if(fxYC&&fxYC.a===A&&fxYC.y===Y0)return fxYC.r;const r=[];
+ for(let Y=Y0;Y<Y0+12;Y++){const h=hz(midY(Y));if(!h)continue;const mu=h.yearly.mutagen.map(n=>starAt(n));
+  r.push({Y,gz:h.yearly.heavenlyStem+h.yearly.earthlyBranch,c:FXTH.map(([n])=>{const i=fxI(n),m=K4.filter((k,j)=>mu[j]===i);return{m,f:h.yearly.index===i}})})}
+ fxYC={a:A,y:Y0,r};return r}
+function fxYTable(Y0){return `<div class="scroll"><table class="tbl fxy"><thead><tr><th>年</th>${FXTH.map(([n,t])=>`<th>${esc(t)}<br><small>${esc(n)}宮</small></th>`).join('')}</tr></thead><tbody>${fxYears(Y0).map(r=>`<tr><th scope="row">${r.Y}<br><small>${esc(r.gz)}</small></th>${r.c.map(c=>`<td${c.f?' class="foc"':''}>${c.m.map(k=>`<span class="fq m-${k}">${k}</span>`).join('')}${c.f?'<em>焦点</em>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function fxDraw(){
+ if(!A||!$('fxMap'))return;
+ $('fxMap').innerHTML=fxMap(sel);$('fxRead').innerHTML=fxRead(sel);$('fxTbl').innerHTML=fxTable();
+ $('fxKey').innerHTML=fxKeys().map(t=>`<li>${esc(t)}</li>`).join('');
+ $('fxYears').innerHTML=fxYTable(new Date().getFullYear())}
+$('fxBase').innerHTML=Object.entries(FXB).map(([k,v])=>`<option value="${k}">${v[0]}${k==='命宮'?'':`（${k}${k==='命宮'?'':'宮'}を命宮とみる）`}</option>`).join('');
+$('fxBase').addEventListener('change',()=>{fxBase=$('fxBase').value;if(A){sel=fxI(fxBase);draw()}});
+function fxDoc(){return{tbl:fxTable('命宮',false),keys:fxKeys(),yrs:fxYTable(+$('ry').value)}}
+const fxPick=e=>{const t=e.target.closest('[data-fx]');if(t){sel=+t.dataset.fx;draw()}};
+['fxMap','fxTbl'].forEach(id=>{$(id).addEventListener('click',fxPick);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('tr[data-fx]')){e.preventDefault();fxPick(e)}}})});
 
 /* ---------- 鑑定レポート（ルールベース） ---------- */
 const P=n=>A.palaces.find(p=>p.name===n);
@@ -532,8 +655,11 @@ function renderDoc(){
  <h2>${esc(y)}年の運勢</h2><p contenteditable="true">${esc(R.year.lead)}</p>
  <h3>今年の${rb('四化')}（${rb('流年四化')}）</h3><ul>${R.year.points.map(s=>`<li contenteditable="true">${esc(s)}</li>`).join('')}</ul>
  <h3>月ごとの流れ</h3><div class="months">${R.year.months.map(m=>`<div><b>${esc(m.m)}<small>${esc(m.s||'')}</small></b>${ed(m.t)}</div>`).join('')}</div>
- <h2>${rb('年運')}表（${esc(y)}年から10年）</h2>${yTable(R.N)}`}
-function report(){R=build(+$('ry').value);renderDoc();$('pvWrap').classList.add('hide')}
+ <h2>${rb('年運')}表（${esc(y)}年から10年）</h2>${yTable(R.N)}
+ ${R.F?`<div><h2>飛星（四化の飛び先）</h2><p class="note">十二宮それぞれの宮干から飛ぶ四化が、どの宮に入るかの一覧です。「自化」は自分の宮に戻ってくるものです。</p>${R.F.tbl}</div>
+ <h3>飛星で見るポイント</h3><ul>${R.F.keys.map(s=>`<li contenteditable="true">${esc(s)}</li>`).join('')}</ul>
+ <div><h3>テーマ別・動きやすい年（流年四化）</h3><p class="note">禄＝縁・チャンス　権＝主導・実行　科＝評判・助け　忌＝見直し・手当て　焦点＝その年の命宮が重なる分野</p>${R.F.yrs}</div>`:''}`}
+function report(){R=build(+$('ry').value);R.F=fxDoc();renderDoc();$('pvWrap').classList.add('hide')}
 $('ry').addEventListener('change',()=>A&&report());
 
 /* ---------- AI で文章を磨く ---------- */
@@ -554,7 +680,7 @@ ${JSON.stringify({...R,M:R.M?R.M.text:'',D:R.D,N:R.N})}`;
  try{const v=await sample.json(prompt,{modelTier:'default'});
   const arr=x=>Array.isArray(x)&&x.every(s=>typeof s==='string');
   if(!v||typeof v.title!=='string'||typeof v.intro!=='string'||!arr(v.strengths)||!arr(v.cautions)||!arr(v.actions)||!Array.isArray(v.areas)||!v.year)throw{message:'形式が違いました'};
-  R={M:R.M,D:R.D,N:R.N,title:v.title,intro:v.intro,strengths:v.strengths,cautions:v.cautions,actions:v.actions,
+  R={M:R.M,D:R.D,N:R.N,F:R.F,title:v.title,intro:v.intro,strengths:v.strengths,cautions:v.cautions,actions:v.actions,
    areas:v.areas.filter(a=>a&&typeof a.h==='string'&&typeof a.t==='string'),
    year:{lead:String(v.year.lead||R.year.lead),points:arr(v.year.points)?v.year.points:R.year.points,
     months:R.year.months.map((m,i)=>({...m,t:arr(v.year.months)&&v.year.months[i]?v.year.months[i]:m.t}))}};
